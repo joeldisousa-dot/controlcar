@@ -3,175 +3,345 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123b2a">
-<title>Meu Carro | Manutenção</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Carro">
+<link rel="manifest" href="manifest.json">
+<title>Meu Carro</title>
 
 <style>
-:root {
-  --verde:#123b2a;
-  --verde2:#1d6041;
-  --fundo:#f2f6f3;
-  --borda:#dfe8e1;
-  --texto:#24332b;
-  --cinza:#718078;
-  --vermelho:#c0392b;
-  --laranja:#d98216;
+:root{
+  --green:#123b2a;
+  --green2:#1d6041;
+  --bg:#f2f6f3;
+  --white:#fff;
+  --text:#24332b;
+  --muted:#718078;
+  --border:#e0e9e2;
+  --red:#c0392b;
+  --orange:#d98216;
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#123b2a,#1d6041);color:white;padding:24px 16px}
-header h1{margin:0 0 6px}
-header p{margin:0;color:#d6e8dc;font-size:14px}
-main{max-width:1050px;margin:auto;padding:18px 14px 45px}
-h2{font-size:18px;color:var(--verde);margin:25px 0 12px}
-.card{background:white;border:1px solid var(--borda);border-radius:12px;padding:17px;margin-bottom:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8ce;border-radius:8px;font-size:14px;background:white}
-.field{margin-bottom:12px}
-button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
-.primary{background:var(--verde2);color:white}
-.secondary{background:#e8f1ea;color:var(--verde)}
-.danger{background:#fce9e7;color:var(--vermelho)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.muted{color:var(--cinza);font-size:13px}
-.status{font-size:11px;font-weight:bold;border-radius:20px;padding:5px 9px}
-.ok{background:#e3f4e8;color:#21733e}
-.warning{background:#fff0d8;color:#9a5b00}
-.overdue{background:#fde7e5;color:#a52820}
-.none{background:#edf0ee;color:#66736a}
-.maintenance{border-left:5px solid var(--verde2)}
-.maintenance.warning{border-left-color:var(--laranja)}
-.maintenance.overdue{border-left-color:var(--vermelho)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.head h3{margin:0;font-size:16px}
-.details{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
-.detail{background:#f5f8f5;border-radius:8px;padding:10px}
-.detail span{display:block;font-size:11px;color:var(--cinza);margin-bottom:5px}
-.detail strong{font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:white;padding:14px;border-radius:10px;border:1px solid var(--borda)}
-.stat span{font-size:12px;color:var(--cinza)}
-.stat strong{display:block;font-size:25px;color:var(--verde);margin-top:6px}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--borda)}
-th{color:var(--verde)}
-.tablewrap{overflow-x:auto}
-.hidden{display:none}
-footer{text-align:center;color:var(--cinza);font-size:12px;padding:20px}
-#conexao{font-size:12px;margin-top:8px}
-@media(max-width:600px){
- .grid,.stats{grid-template-columns:1fr}
- .details{grid-template-columns:1fr 1fr}
- .head{align-items:flex-start;flex-direction:column}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  padding-bottom:calc(82px + var(--safe-bottom));
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(135deg,#123b2a,#1d6041);
+  color:white;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 18px 24px;
+  border-radius:0 0 22px 22px;
+}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:22px;font-weight:800}
+.header-button{
+  border:1px solid #ffffff55;
+  background:#ffffff18;
+  color:white;
+  border-radius:12px;
+  padding:10px 12px;
+}
+.vehicle-label{font-size:11px;color:#cfe3d5;margin-top:22px}
+.vehicle-name{font-size:20px;font-weight:750;margin-top:4px}
+.km-label{font-size:12px;color:#cfe3d5;margin-top:17px}
+.km-value{font-size:34px;font-weight:800;margin-top:2px}
+main{max-width:720px;margin:auto;padding:16px 14px 25px}
+.section-title{
+  font-size:17px;
+  font-weight:800;
+  color:var(--green);
+  margin:23px 2px 12px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:0 2px 8px #123b2a08;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:13px 10px}
+.stat strong{display:block;font-size:25px;margin-bottom:3px}
+.stat span{font-size:11px;color:var(--muted)}
+.green{color:#21733e}
+.orange{color:#a96500}
+.red{color:var(--red)}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.service{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:10px;
+}
+.service-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.service-name{font-weight:800;font-size:15px}
+.pill{font-size:10px;font-weight:800;border-radius:30px;padding:6px 9px;white-space:nowrap}
+.pill.ok{background:#e3f4e8;color:#21733e}
+.pill.warning{background:#fff0d8;color:#9a5b00}
+.pill.overdue{background:#fde7e5;color:#a52820}
+.pill.none{background:#edf0ee;color:#66736a}
+.service-info{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.progress{height:6px;background:#edf1ee;border-radius:20px;margin-top:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green2);border-radius:20px}
+.primary{
+  width:100%;border:0;border-radius:13px;background:var(--green2);
+  color:white;font-weight:800;padding:15px;font-size:15px;
+}
+.secondary{
+  border:0;border-radius:11px;background:#e8f1ea;color:var(--green);
+  font-weight:750;padding:12px;
+}
+.danger{
+  border:0;border-radius:11px;background:#fce9e7;color:var(--red);
+  font-weight:750;padding:12px;
+}
+.button-row{display:flex;gap:9px;flex-wrap:wrap}
+.button-row>*{flex:1}
+.field{margin-bottom:13px}
+label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+input,select,textarea{
+  width:100%;border:1px solid #ccd9cf;border-radius:11px;
+  background:white;padding:13px;font-size:16px;color:var(--text);
+}
+textarea{resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.view{display:none}
+.view.active{display:block}
+.bottom-nav{
+  position:fixed;z-index:20;bottom:0;left:0;right:0;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#fff;border-top:1px solid var(--border);
+  padding:9px 5px calc(9px + var(--safe-bottom));
+}
+.nav-button{
+  background:transparent;border:0;color:#829087;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:10px;padding:5px 2px;font-weight:700;
+}
+.nav-button b{font-size:21px;font-weight:400}
+.nav-button.active{color:var(--green2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--border)}
+th{color:var(--green)}
+.empty{text-align:center;padding:25px 12px;color:var(--muted);font-size:13px}
+.notice{padding:12px;border-radius:12px;background:#fff4df;color:#805000;font-size:12px;line-height:1.5}
+#connection{font-size:11px;color:#d6e8dc;margin-top:10px}
+dialog{
+  border:0;border-radius:20px;padding:0;width:calc(100% - 26px);
+  max-width:480px;max-height:88vh;box-shadow:0 15px 60px #0004;
+}
+dialog::backdrop{background:#071b12a8}
+.modal-content{padding:19px;max-height:88vh;overflow:auto}
+.modal-title{font-size:19px;font-weight:800;color:var(--green);margin:0 0 17px}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
+.modal-actions button{flex:1}
+.hidden{display:none!important}
+@media(max-width:420px){
+  .form-grid{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:11px 8px}
+  .stat strong{font-size:22px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <h1>🚗 Meu Carro</h1>
-  <p>Controle de óleo, filtros e manutenção preventiva</p>
-  <div id="conexao">Conectando ao Google Planilhas...</div>
+  <div class="topline">
+    <div class="brand">🚗 Meu Carro</div>
+    <button class="header-button" onclick="abrirSelecaoVeiculo()">Trocar veículo ▾</button>
+  </div>
+
+  <div class="vehicle-label">VEÍCULO PRINCIPAL</div>
+  <div class="vehicle-name" id="nomeVeiculo">Carregando...</div>
+  <div class="km-label">QUILOMETRAGEM ATUAL</div>
+  <div class="km-value" id="kmPainel">---</div>
+  <div id="connection">Conectando...</div>
 </header>
 
 <main>
 
-<h2>Veículos cadastrados</h2>
-<section class="card">
-  <div class="grid">
-    <div class="field">
-      <label>Selecionar veículo</label>
-      <select id="veiculoSelecionado" onchange="selecionarVeiculo()"></select>
+<!-- PAINEL -->
+<section id="view-home" class="view active">
+  <div class="section-title">Resumo das manutenções</div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong class="green" id="totalOk">0</strong>
+      <span>Em dia</span>
     </div>
-    <div class="field">
-      <label>Quilometragem atual</label>
-      <input id="kmAtual" type="number" min="0" placeholder="Ex.: 85000">
+    <div class="stat">
+      <strong class="orange" id="totalProxima">0</strong>
+      <span>Próximas</span>
+    </div>
+    <div class="stat">
+      <strong class="red" id="totalAtrasada">0</strong>
+      <span>Atrasadas</span>
     </div>
   </div>
-  <div class="actions">
-    <button class="primary" onclick="atualizarKm()">Atualizar quilometragem</button>
-    <button class="secondary" onclick="novoVeiculo()">Cadastrar veículo</button>
-    <button class="danger" onclick="excluirVeiculo()">Excluir veículo</button>
-  </div>
-</section>
 
-<div class="stats">
-  <div class="stat"><span>Em dia</span><strong id="totalOk">0</strong></div>
-  <div class="stat"><span>Próximas</span><strong id="totalProxima">0</strong></div>
-  <div class="stat"><span>Atrasadas</span><strong id="totalAtrasada">0</strong></div>
-</div>
+  <div class="section-title">Acompanhamento</div>
+  <div id="painelManutencoes"></div>
 
-<h2>Manutenções do veículo</h2>
-<div id="listaManutencoes"></div>
+  <button class="primary" onclick="abrirRegistro()">
+    ＋ Registrar manutenção
+  </button>
 
-<h2>Registrar manutenção</h2>
-<section class="card">
-  <form id="formManutencao">
-    <div class="grid">
-      <div class="field">
-        <label>Manutenção</label>
-        <select id="tipoManutencao" required></select>
-      </div>
-      <div class="field">
-        <label>Data da troca</label>
-        <input type="date" id="dataTroca" required>
-      </div>
-      <div class="field">
-        <label>Quilometragem da troca</label>
-        <input type="number" id="kmTroca" min="0" required>
-      </div>
-      <div class="field">
-        <label>Valor pago (R$)</label>
-        <input type="number" id="valorTroca" min="0" step="0.01">
-      </div>
-    </div>
+  <div class="section-title">Quilometragem</div>
+  <div class="card">
     <div class="field">
-      <label>Observações</label>
-      <textarea id="observacoes" rows="3" placeholder="Marca, especificação, oficina..."></textarea>
+      <label>Quilometragem atual do veículo</label>
+      <input id="kmAtual" type="number" min="0" inputmode="numeric" placeholder="Ex.: 85000">
     </div>
-    <button class="primary" type="submit">Registrar manutenção</button>
-  </form>
-</section>
-
-<h2>Configurar intervalos</h2>
-<section class="card">
-  <p class="muted">A manutenção será considerada próxima ou atrasada quando atingir primeiro o limite de quilometragem ou de tempo.</p>
-  <div id="configuracoes"></div>
-  <button class="primary" onclick="salvarIntervalos()">Salvar intervalos</button>
-</section>
-
-<h2>Histórico</h2>
-<section class="card">
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Serviço</th><th>Data</th><th>KM</th><th>Valor</th><th>Observações</th><th></th>
-        </tr>
-      </thead>
-      <tbody id="historico"></tbody>
-    </table>
+    <button class="secondary" style="width:100%" onclick="atualizarKm()">
+      Atualizar quilometragem
+    </button>
   </div>
-  <p id="semHistorico" class="muted">Nenhuma manutenção registrada.</p>
 </section>
 
-<h2>Backup</h2>
-<section class="card">
-  <p class="muted">Exporte uma cópia dos seus dados para guardar em segurança.</p>
-  <div class="actions">
-    <button class="secondary" onclick="exportarBackup()">Exportar backup</button>
-    <button class="secondary" onclick="document.getElementById('arquivoBackup').click()">Importar backup</button>
-    <input id="arquivoBackup" class="hidden" type="file" accept=".json" onchange="importarBackup(event)">
+<!-- MANUTENÇÕES -->
+<section id="view-services" class="view">
+  <div class="section-title">Minhas manutenções</div>
+  <div class="muted" style="margin:0 2px 13px">
+    Controle de óleo, filtros e câmbio. O alerta considera o limite de km ou tempo que chegar primeiro.
+  </div>
+  <div id="listaCompleta"></div>
+  <button class="primary" onclick="abrirRegistro()">＋ Registrar manutenção</button>
+</section>
+
+<!-- HISTÓRICO -->
+<section id="view-history" class="view">
+  <div class="section-title">Histórico de serviços</div>
+  <div class="card">
+    <div id="historico"></div>
+  </div>
+</section>
+
+<!-- AJUSTES -->
+<section id="view-settings" class="view">
+  <div class="section-title">Veículos</div>
+  <div class="card">
+    <div id="listaVeiculos"></div>
+    <button class="primary" onclick="novoVeiculo()">＋ Cadastrar veículo</button>
+  </div>
+
+  <div class="section-title">Intervalos de manutenção</div>
+  <div class="card">
+    <div class="muted" style="margin-bottom:14px">
+      Ajuste os intervalos conforme o manual do fabricante do veículo.
+    </div>
+    <div id="configuracoes"></div>
+    <button class="primary" onclick="salvarIntervalos()">Salvar intervalos</button>
+  </div>
+
+  <div class="section-title">Backup dos dados</div>
+  <div class="card">
+    <p class="muted">Guarde uma cópia dos veículos e dos registros de manutenção.</p>
+    <div class="button-row">
+      <button class="secondary" onclick="exportarBackup()">Exportar</button>
+      <button class="secondary" onclick="document.getElementById('arquivoBackup').click()">Importar</button>
+    </div>
+    <input id="arquivoBackup" type="file" accept=".json" class="hidden" onchange="importarBackup(event)">
   </div>
 </section>
 
 </main>
-<footer>Meu Carro — Controle de Manutenção Preventiva</footer>
+
+<nav class="bottom-nav">
+  <button class="nav-button active" data-view="home" onclick="navegar('home')">
+    <b>⌂</b>Início
+  </button>
+  <button class="nav-button" data-view="services" onclick="navegar('services')">
+    <b>⚙</b>Serviços
+  </button>
+  <button class="nav-button" data-view="history" onclick="navegar('history')">
+    <b>◷</b>Histórico
+  </button>
+  <button class="nav-button" data-view="settings" onclick="navegar('settings')">
+    <b>☰</b>Ajustes
+  </button>
+</nav>
+
+<!-- MODAL DE REGISTRO -->
+<dialog id="modalRegistro">
+  <div class="modal-content">
+    <h2 class="modal-title">Registrar manutenção</h2>
+    <form id="formManutencao">
+      <div class="field">
+        <label>Tipo de manutenção</label>
+        <select id="tipoManutencao" required></select>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Data da troca</label>
+          <input type="date" id="dataTroca" required>
+        </div>
+        <div class="field">
+          <label>Quilometragem</label>
+          <input type="number" id="kmTroca" min="0" inputmode="numeric" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Valor pago (opcional)</label>
+        <input type="number" id="valorTroca" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Observações (opcional)</label>
+        <textarea id="observacoes" rows="3" placeholder="Marca, oficina, especificação..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="fecharRegistro()">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- MODAL DE VEÍCULO -->
+<dialog id="modalVeiculo">
+  <div class="modal-content">
+    <h2 class="modal-title">Cadastrar veículo</h2>
+    <form id="formVeiculo">
+      <div class="field">
+        <label>Modelo do veículo</label>
+        <input id="novoNome" required placeholder="Ex.: Honda Civic">
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Placa</label>
+          <input id="novaPlaca" placeholder="ABC1D23">
+        </div>
+        <div class="field">
+          <label>Ano</label>
+          <input id="novoAno" inputmode="numeric" placeholder="2020">
+        </div>
+      </div>
+      <div class="field">
+        <label>Quilometragem atual</label>
+        <input id="novoKm" type="number" min="0" inputmode="numeric" value="0" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="fecharVeiculo()">Cancelar</button>
+        <button type="submit" class="primary">Cadastrar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <script>
-/* CONFIGURAÇÃO: informe os dados da sua implantação */
+/* CONFIGURAÇÃO DO GOOGLE APPS SCRIPT */
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxHT1AcqSHmAao7PEtouT7GqKD4ZFwnTdpYHEZqZe8MV-49zIDd_2UHTiT21fj4KX-iIw/exec";
 const CHAVE_ACESSO = "MeuCarro2026_Controle_9X7K5P2M";
 
@@ -191,14 +361,8 @@ function idNovo(){
 }
 
 function hoje(){
-  const d = new Date();
+  const d=new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-
-function formatarData(v){
-  if(!v)return "-";
-  const p=v.split("-");
-  return p.length===3 ? `${p[2]}/${p[1]}/${p[0]}` : v;
 }
 
 function dinheiro(v){
@@ -215,13 +379,14 @@ function escapar(v){
   })[c]);
 }
 
+function formatarData(v){
+  if(!v)return "-";
+  const p=String(v).split("-");
+  return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:v;
+}
+
 function chamarAPI(acao,extra={}){
   return new Promise((resolve,reject)=>{
-    if(!URL_SCRIPT.startsWith("https://script.google.com/")){
-      reject(new Error("Configure a URL do Apps Script no index.html."));
-      return;
-    }
-
     const callback="respostaGoogle_"+idNovo().replace(/-/g,"");
     const params=new URLSearchParams({
       acao,
@@ -233,7 +398,7 @@ function chamarAPI(acao,extra={}){
     const script=document.createElement("script");
     const timeout=setTimeout(()=>{
       limpar();
-      reject(new Error("Tempo esgotado ao acessar o Google Planilhas."));
+      reject(new Error("Tempo esgotado. Verifique a implantação do Apps Script."));
     },30000);
 
     function limpar(){
@@ -244,11 +409,9 @@ function chamarAPI(acao,extra={}){
 
     window[callback]=(resultado)=>{
       limpar();
-      if(!resultado || !resultado.sucesso){
-        reject(new Error(resultado?.mensagem || "Erro no Google Apps Script."));
-      }else{
-        resolve(resultado);
-      }
+      if(!resultado||!resultado.sucesso){
+        reject(new Error(resultado?.mensagem||"Erro ao acessar a planilha."));
+      }else resolve(resultado);
     };
 
     script.onerror=()=>{
@@ -264,20 +427,22 @@ function chamarAPI(acao,extra={}){
 async function carregar(){
   try{
     ocupado=true;
-    document.getElementById("conexao").textContent="Conectando...";
+    document.getElementById("connection").textContent="Conectando à planilha...";
     const resposta=await chamarAPI("carregar");
-    dados=resposta.dados;
 
-    if(!Array.isArray(dados.veiculos))dados.veiculos=[];
-    if(!Array.isArray(dados.manutencoes))dados.manutencoes=[];
-    if(!Array.isArray(dados.configuracoes))dados.configuracoes=[];
+    dados=resposta.dados||{};
+    dados.veiculos=Array.isArray(dados.veiculos)?dados.veiculos:[];
+    dados.manutencoes=Array.isArray(dados.manutencoes)?dados.manutencoes:[];
+    dados.configuracoes=Array.isArray(dados.configuracoes)?dados.configuracoes:[];
 
-    veiculoId=dados.veiculos[0]?.id || null;
-    document.getElementById("conexao").textContent="✓ Dados conectados ao Google Planilhas";
-    renderizar();
+    const principal=dados.veiculos.find(v=>v.principal===true);
+    veiculoId=principal?.id||dados.veiculos[0]?.id||null;
+
+    document.getElementById("connection").textContent="✓ Sincronizado com Google Planilhas";
+    renderizarTudo();
   }catch(e){
-    document.getElementById("conexao").textContent="Erro: "+e.message;
-    alert(e.message);
+    document.getElementById("connection").textContent="Falha na conexão";
+    alert("Não foi possível carregar os dados: "+e.message);
   }finally{
     ocupado=false;
   }
@@ -286,15 +451,15 @@ async function carregar(){
 async function salvarTudo(){
   if(ocupado)return false;
   ocupado=true;
-  document.getElementById("conexao").textContent="Salvando no Google Planilhas...";
+  document.getElementById("connection").textContent="Salvando alterações...";
 
   try{
     await chamarAPI("salvar",{dados:JSON.stringify(dados)});
-    document.getElementById("conexao").textContent="✓ Dados salvos no Google Planilhas";
+    document.getElementById("connection").textContent="✓ Dados salvos";
     return true;
   }catch(e){
-    document.getElementById("conexao").textContent="Erro ao salvar: "+e.message;
-    alert("Não foi possível salvar os dados: "+e.message);
+    document.getElementById("connection").textContent="Erro ao salvar";
+    alert("Não foi possível salvar: "+e.message);
     return false;
   }finally{
     ocupado=false;
@@ -302,25 +467,19 @@ async function salvarTudo(){
 }
 
 function veiculoAtual(){
-  return dados.veiculos.find(v=>v.id===veiculoId) || null;
+  return dados.veiculos.find(v=>v.id===veiculoId)||null;
 }
 
 function configDoVeiculo(){
   let config=dados.configuracoes.find(c=>c.veiculoId===veiculoId);
 
   if(!config){
-    config={
-      id:idNovo(),
-      veiculoId,
-      itens:TIPOS.map(t=>({...t}))
-    };
+    config={id:idNovo(),veiculoId,itens:TIPOS.map(t=>({...t}))};
     dados.configuracoes.push(config);
   }
 
   TIPOS.forEach(t=>{
-    if(!config.itens.find(i=>i.id===t.id)){
-      config.itens.push({...t});
-    }
+    if(!config.itens.some(i=>i.id===t.id))config.itens.push({...t});
   });
 
   return config;
@@ -328,8 +487,8 @@ function configDoVeiculo(){
 
 function historicoDoTipo(tipoId){
   return dados.manutencoes
-    .filter(m=>m.veiculoId===veiculoId && m.tipoId===tipoId)
-    .sort((a,b)=>b.data.localeCompare(a.data) || Number(b.km)-Number(a.km));
+    .filter(m=>m.veiculoId===veiculoId&&m.tipoId===tipoId)
+    .sort((a,b)=>b.data.localeCompare(a.data)||Number(b.km)-Number(a.km));
 }
 
 function adicionarMeses(data,meses){
@@ -357,113 +516,50 @@ function situacao(item){
   const faltaKm=kmProximo-Number(carro.km||0);
   const faltaDias=diferencaDias(dataProxima);
 
-  const vencidoKm=item.km>0 && faltaKm<=0;
-  const vencidoTempo=item.meses>0 && faltaDias<=0;
-  const pertoKm=item.km>0 && faltaKm<=item.km*0.10;
-  const pertoTempo=item.meses>0 && faltaDias<=30;
+  const vencidoKm=item.km>0&&faltaKm<=0;
+  const vencidoTempo=item.meses>0&&faltaDias<=0;
+  const pertoKm=item.km>0&&faltaKm<=item.km*0.10;
+  const pertoTempo=item.meses>0&&faltaDias<=30;
 
   let status="ok",texto="Em dia";
   if(vencidoKm||vencidoTempo){status="overdue";texto="Atrasada";}
   else if(pertoKm||pertoTempo){status="warning";texto="Próxima";}
 
-  return {
-    status,texto,ultimo,kmProximo,dataProxima,faltaKm,faltaDias
-  };
+  return {status,texto,ultimo,kmProximo,dataProxima,faltaKm,faltaDias};
 }
 
-function renderizar(){
+function renderizarTudo(){
+  renderCabecalho();
+  renderPainel();
+  renderListaCompleta();
+  renderHistorico();
   renderVeiculos();
-  if(!veiculoAtual()){
-    document.getElementById("listaManutencoes").innerHTML=
-      '<section class="card">Cadastre seu primeiro veículo para começar.</section>';
-    document.getElementById("historico").innerHTML="";
-    document.getElementById("configuracoes").innerHTML="";
+  renderConfiguracoes();
+  renderFormulario();
+}
+
+function renderCabecalho(){
+  const carro=veiculoAtual();
+  document.getElementById("nomeVeiculo").textContent=carro?carro.nome:"Cadastre seu veículo";
+  document.getElementById("kmPainel").textContent=carro?numero(carro.km)+" km":"---";
+  document.getElementById("kmAtual").value=carro?.km??"";
+}
+
+function renderPainel(){
+  const carro=veiculoAtual();
+  const painel=document.getElementById("painelManutencoes");
+
+  if(!carro){
+    painel.innerHTML='<div class="card empty">Cadastre seu primeiro veículo para começar.</div>';
     document.getElementById("totalOk").textContent="0";
     document.getElementById("totalProxima").textContent="0";
     document.getElementById("totalAtrasada").textContent="0";
     return;
   }
-  renderManutencoes();
-  renderFormulario();
-  renderConfiguracoes();
-  renderHistorico();
-}
 
-function renderVeiculos(){
-  const select=document.getElementById("veiculoSelecionado");
-  select.innerHTML="";
-
-  dados.veiculos.forEach(v=>{
-    const op=document.createElement("option");
-    op.value=v.id;
-    op.textContent=v.nome+" — "+(v.placa||"Sem placa");
-    select.appendChild(op);
-  });
-
-  select.value=veiculoId||"";
-  document.getElementById("kmAtual").value=veiculoAtual()?.km||"";
-}
-
-function selecionarVeiculo(){
-  veiculoId=document.getElementById("veiculoSelecionado").value||null;
-  renderizar();
-}
-
-async function novoVeiculo(){
-  const nome=prompt("Modelo do veículo:");
-  if(!nome || !nome.trim())return;
-
-  const placa=prompt("Placa do veículo:")||"";
-  const ano=prompt("Ano do veículo:")||"";
-  const km=Number(prompt("Quilometragem atual:","0"));
-
-  if(!Number.isFinite(km)||km<0){
-    alert("Quilometragem inválida.");
-    return;
-  }
-
-  const v={id:idNovo(),nome:nome.trim(),placa:placa.trim().toUpperCase(),ano,km};
-  dados.veiculos.push(v);
-  veiculoId=v.id;
-  configDoVeiculo();
-
-  if(await salvarTudo())renderizar();
-}
-
-async function excluirVeiculo(){
-  if(!veiculoAtual())return;
-  if(!confirm("Excluir este veículo e todo o seu histórico?"))return;
-
-  dados.veiculos=dados.veiculos.filter(v=>v.id!==veiculoId);
-  dados.manutencoes=dados.manutencoes.filter(m=>m.veiculoId!==veiculoId);
-  dados.configuracoes=dados.configuracoes.filter(c=>c.veiculoId!==veiculoId);
-  veiculoId=dados.veiculos[0]?.id||null;
-
-  if(await salvarTudo())renderizar();
-}
-
-async function atualizarKm(){
-  const carro=veiculoAtual();
-  if(!carro)return;
-
-  const km=Number(document.getElementById("kmAtual").value);
-  const maior=Math.max(0,...dados.manutencoes
-    .filter(m=>m.veiculoId===veiculoId).map(m=>Number(m.km)||0));
-
-  if(!Number.isFinite(km)||km<maior){
-    alert("Informe uma quilometragem válida, igual ou superior à maior já registrada.");
-    return;
-  }
-
-  carro.km=km;
-  if(await salvarTudo())renderizar();
-}
-
-function renderManutencoes(){
-  const lista=document.getElementById("listaManutencoes");
-  lista.innerHTML="";
   const config=configDoVeiculo();
   let ok=0,proxima=0,atrasada=0;
+  painel.innerHTML="";
 
   config.itens.forEach(item=>{
     const s=situacao(item);
@@ -471,38 +567,33 @@ function renderManutencoes(){
     if(s.status==="warning")proxima++;
     if(s.status==="overdue")atrasada++;
 
-    let detalhe="Registre a primeira manutenção para iniciar o controle.";
+    const card=document.createElement("div");
+    card.className="service";
+    let info="Registre a primeira troca para iniciar o acompanhamento.";
 
     if(s.ultimo){
-      detalhe=`Última: ${formatarData(s.ultimo.data)} — ${numero(s.ultimo.km)} km. `;
-      detalhe+=`Próxima: ${numero(s.kmProximo)} km ou ${formatarData(s.dataProxima)}. `;
+      info=`Última troca: ${formatarData(s.ultimo.data)} • ${numero(s.ultimo.km)} km.`;
+      info+=` Próxima: ${item.km>0?numero(s.kmProximo)+" km":"Sem limite de km"}`;
+      if(item.meses>0)info+=" ou "+formatarData(s.dataProxima);
+      info+=".";
 
       if(s.status==="overdue"){
         const motivos=[];
-        if(item.km>0 && s.faltaKm<=0)motivos.push("limite de km ultrapassado");
-        if(item.meses>0 && s.faltaDias<=0)motivos.push("prazo de tempo vencido");
-        detalhe+="Atenção: "+motivos.join(" e ")+".";
-      }else if(s.status==="warning"){
-        detalhe+="Manutenção se aproximando.";
+        if(item.km>0&&s.faltaKm<=0)motivos.push("quilometragem vencida");
+        if(item.meses>0&&s.faltaDias<=0)motivos.push("prazo vencido");
+        info+=" Atenção: "+motivos.join(" e ")+".";
       }
     }
 
-    const card=document.createElement("section");
-    card.className="card maintenance "+s.status;
-
+    const classe=s.status;
     card.innerHTML=`
-      <div class="head">
-        <h3>${escapar(item.nome)}</h3>
-        <span class="status ${s.status}">${s.texto}</span>
+      <div class="service-top">
+        <div class="service-name">${escapar(item.nome)}</div>
+        <span class="pill ${classe}">${s.texto}</span>
       </div>
-      <div class="details">
-        <div class="detail"><span>Intervalo em km</span><strong>${numero(item.km)} km</strong></div>
-        <div class="detail"><span>Intervalo em tempo</span><strong>${item.meses} meses</strong></div>
-        <div class="detail"><span>Última manutenção</span><strong>${s.ultimo?formatarData(s.ultimo.data):"Não registrada"}</strong></div>
-      </div>
-      <p class="muted">${escapar(detalhe)}</p>
+      <div class="service-info">${escapar(info)}</div>
     `;
-    lista.appendChild(card);
+    painel.appendChild(card);
   });
 
   document.getElementById("totalOk").textContent=ok;
@@ -510,9 +601,38 @@ function renderManutencoes(){
   document.getElementById("totalAtrasada").textContent=atrasada;
 }
 
+function renderListaCompleta(){
+  const div=document.getElementById("listaCompleta");
+  div.innerHTML="";
+  if(!veiculoAtual()){
+    div.innerHTML='<div class="card empty">Cadastre um veículo para consultar as manutenções.</div>';
+    return;
+  }
+
+  configDoVeiculo().itens.forEach(item=>{
+    const s=situacao(item);
+    const card=document.createElement("div");
+    card.className="service";
+    card.innerHTML=`
+      <div class="service-top">
+        <div class="service-name">${escapar(item.nome)}</div>
+        <span class="pill ${s.status}">${s.texto}</span>
+      </div>
+      <div class="service-info">
+        Intervalo: ${numero(item.km)} km ou ${item.meses} meses.<br>
+        ${s.ultimo
+          ?"Última troca: "+formatarData(s.ultimo.data)+" — "+numero(s.ultimo.km)+" km."
+          :"Nenhuma troca registrada."}
+      </div>
+    `;
+    div.appendChild(card);
+  });
+}
+
 function renderFormulario(){
   const select=document.getElementById("tipoManutencao");
   select.innerHTML="";
+  if(!veiculoAtual())return;
 
   configDoVeiculo().itens.forEach(item=>{
     const op=document.createElement("option");
@@ -520,17 +640,80 @@ function renderFormulario(){
     op.textContent=item.nome;
     select.appendChild(op);
   });
-
   document.getElementById("kmTroca").value=veiculoAtual().km||"";
+  document.getElementById("dataTroca").value=hoje();
+}
+
+function renderHistorico(){
+  const div=document.getElementById("historico");
+  if(!veiculoAtual()){
+    div.innerHTML='<div class="empty">Nenhum veículo cadastrado.</div>';
+    return;
+  }
+
+  const registros=dados.manutencoes
+    .filter(m=>m.veiculoId===veiculoId)
+    .sort((a,b)=>b.data.localeCompare(a.data));
+
+  if(!registros.length){
+    div.innerHTML='<div class="empty">Nenhuma manutenção registrada.</div>';
+    return;
+  }
+
+  let html="<div class='table-wrap'><table><thead><tr><th>Serviço</th><th>Data</th><th>KM</th><th>Valor</th></tr></thead><tbody>";
+  registros.forEach(m=>{
+    const item=configDoVeiculo().itens.find(i=>i.id===m.tipoId);
+    html+=`<tr>
+      <td>${escapar(item?.nome||"Manutenção")}</td>
+      <td>${formatarData(m.data)}</td>
+      <td>${numero(m.km)}</td>
+      <td>${dinheiro(m.valor)}</td>
+    </tr>`;
+  });
+  html+="</tbody></table></div>";
+  div.innerHTML=html;
+}
+
+function renderVeiculos(){
+  const div=document.getElementById("listaVeiculos");
+  div.innerHTML="";
+  if(!dados.veiculos.length){
+    div.innerHTML='<p class="muted">Nenhum veículo cadastrado.</p>';
+    return;
+  }
+
+  dados.veiculos.forEach(v=>{
+    const card=document.createElement("div");
+    card.className="service";
+    card.innerHTML=`
+      <div class="service-top">
+        <div>
+          <div class="service-name">${escapar(v.nome)}</div>
+          <div class="muted">${escapar(v.placa||"Sem placa")} • ${escapar(v.ano||"Ano não informado")}</div>
+        </div>
+        ${v.id===veiculoId?'<span class="pill ok">Principal</span>':''}
+      </div>
+      <div class="service-info">${numero(v.km)} km</div>
+      <div class="button-row">
+        <button class="secondary" onclick="definirPrincipal('${v.id}')">Definir principal</button>
+        <button class="danger" onclick="excluirVeiculo('${v.id}')">Excluir</button>
+      </div>
+    `;
+    div.appendChild(card);
+  });
 }
 
 function renderConfiguracoes(){
   const div=document.getElementById("configuracoes");
   div.innerHTML="";
+  if(!veiculoAtual()){
+    div.innerHTML='<p class="muted">Cadastre um veículo para configurar os intervalos.</p>';
+    return;
+  }
 
   configDoVeiculo().itens.forEach(item=>{
     const linha=document.createElement("div");
-    linha.className="grid";
+    linha.className="form-grid";
     linha.innerHTML=`
       <div class="field">
         <label>${escapar(item.nome)} — km</label>
@@ -545,7 +728,177 @@ function renderConfiguracoes(){
   });
 }
 
+function navegar(tela){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+tela).classList.add("active");
+  document.querySelectorAll(".nav-button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.view===tela);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function abrirRegistro(){
+  if(!veiculoAtual()){
+    alert("Cadastre primeiro um veículo.");
+    navegar("settings");
+    return;
+  }
+  renderFormulario();
+  document.getElementById("modalRegistro").showModal();
+}
+
+function fecharRegistro(){
+  document.getElementById("modalRegistro").close();
+}
+
+function novoVeiculo(){
+  document.getElementById("formVeiculo").reset();
+  document.getElementById("novoKm").value="0";
+  document.getElementById("modalVeiculo").showModal();
+}
+
+function fecharVeiculo(){
+  document.getElementById("modalVeiculo").close();
+}
+
+async function definirPrincipal(id){
+  dados.veiculos.forEach(v=>v.principal=(v.id===id));
+  veiculoId=id;
+  if(await salvarTudo())renderizarTudo();
+}
+
+function abrirSelecaoVeiculo(){
+  if(!dados.veiculos.length){
+    novoVeiculo();
+    return;
+  }
+  const opcoes=dados.veiculos.map((v,i)=>`${i+1} - ${v.nome} (${v.placa||"sem placa"})`).join("\n");
+  const resposta=prompt("Escolha o veículo:\n"+opcoes+"\n\nDigite o número:");
+  if(resposta===null)return;
+  const indice=Number(resposta)-1;
+  if(!Number.isInteger(indice)||!dados.veiculos[indice]){
+    alert("Seleção inválida.");
+    return;
+  }
+  definirPrincipal(dados.veiculos[indice].id);
+}
+
+async function atualizarKm(){
+  const carro=veiculoAtual();
+  if(!carro)return;
+
+  const km=Number(document.getElementById("kmAtual").value);
+  const maior=Math.max(0,...dados.manutencoes
+    .filter(m=>m.veiculoId===veiculoId).map(m=>Number(m.km)||0));
+
+  if(!Number.isFinite(km)||km<maior){
+    alert("Informe uma quilometragem igual ou superior à maior já registrada.");
+    return;
+  }
+
+  carro.km=km;
+  if(await salvarTudo())renderizarTudo();
+}
+
+document.getElementById("formVeiculo").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(ocupado)return;
+
+  const nome=document.getElementById("novoNome").value.trim();
+  const placa=document.getElementById("novaPlaca").value.trim().toUpperCase();
+  const ano=document.getElementById("novoAno").value.trim();
+  const km=Number(document.getElementById("novoKm").value);
+
+  if(!nome||!Number.isFinite(km)||km<0){
+    alert("Confira o modelo e a quilometragem.");
+    return;
+  }
+
+  const v={
+    id:idNovo(),nome,placa,ano,km,
+    principal:dados.veiculos.length===0
+  };
+
+  dados.veiculos.push(v);
+  veiculoId=v.id;
+  configDoVeiculo();
+
+  if(await salvarTudo()){
+    fecharVeiculo();
+    renderizarTudo();
+    navegar("home");
+  }else{
+    dados.veiculos=dados.veiculos.filter(x=>x.id!==v.id);
+    veiculoId=dados.veiculos[0]?.id||null;
+  }
+});
+
+async function excluirVeiculo(id){
+  const alvo=id||veiculoId;
+  const carro=dados.veiculos.find(v=>v.id===alvo);
+  if(!carro)return;
+
+  if(!confirm(`Excluir ${carro.nome} e todo o histórico associado?`))return;
+
+  const backup=JSON.parse(JSON.stringify(dados));
+  dados.veiculos=dados.veiculos.filter(v=>v.id!==alvo);
+  dados.manutencoes=dados.manutencoes.filter(m=>m.veiculoId!==alvo);
+  dados.configuracoes=dados.configuracoes.filter(c=>c.veiculoId!==alvo);
+
+  if(veiculoId===alvo)veiculoId=dados.veiculos[0]?.id||null;
+  if(veiculoId){
+    dados.veiculos.forEach(v=>v.principal=(v.id===veiculoId));
+  }
+
+  if(await salvarTudo()){
+    renderizarTudo();
+    navegar("home");
+  }else{
+    dados=backup;
+    veiculoId=dados.veiculos.find(v=>v.principal)?.id||dados.veiculos[0]?.id||null;
+    renderizarTudo();
+  }
+}
+
+document.getElementById("formManutencao").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(ocupado)return;
+
+  const carro=veiculoAtual();
+  if(!carro)return;
+
+  const data=document.getElementById("dataTroca").value;
+  const km=Number(document.getElementById("kmTroca").value);
+  const maior=Math.max(0,...dados.manutencoes
+    .filter(m=>m.veiculoId===veiculoId).map(m=>Number(m.km)||0));
+
+  if(!data||!Number.isFinite(km)||km<maior||km>Number(carro.km)){
+    alert("A quilometragem deve ser igual ou superior aos registros anteriores e não pode ultrapassar a quilometragem atual do veículo.");
+    return;
+  }
+
+  const registro={
+    id:idNovo(),
+    veiculoId,
+    tipoId:document.getElementById("tipoManutencao").value,
+    data,
+    km,
+    valor:Number(document.getElementById("valorTroca").value||0),
+    observacoes:document.getElementById("observacoes").value.trim()
+  };
+
+  dados.manutencoes.push(registro);
+  if(await salvarTudo()){
+    fecharRegistro();
+    e.target.reset();
+    renderizarTudo();
+  }else{
+    dados.manutencoes=dados.manutencoes.filter(m=>m.id!==registro.id);
+  }
+});
+
 async function salvarIntervalos(){
+  if(!veiculoAtual())return;
   const config=configDoVeiculo();
 
   for(const item of config.itens){
@@ -556,88 +909,11 @@ async function salvarIntervalos(){
       alert("Informe um intervalo válido. Pelo menos um limite deve ser maior que zero.");
       return;
     }
-
     item.km=km;
     item.meses=meses;
   }
 
-  if(await salvarTudo())renderizar();
-}
-
-document.getElementById("formManutencao").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const carro=veiculoAtual();
-  if(!carro)return;
-
-  const km=Number(document.getElementById("kmTroca").value);
-  const maior=Math.max(0,...dados.manutencoes
-    .filter(m=>m.veiculoId===veiculoId).map(m=>Number(m.km)||0));
-
-  if(!Number.isFinite(km)||km<maior||km>Number(carro.km)){
-    alert("A quilometragem da troca deve ser válida, não inferior aos registros anteriores nem superior à quilometragem atual do veículo.");
-    return;
-  }
-
-  dados.manutencoes.push({
-    id:idNovo(),
-    veiculoId,
-    tipoId:document.getElementById("tipoManutencao").value,
-    data:document.getElementById("dataTroca").value,
-    km,
-    valor:Number(document.getElementById("valorTroca").value||0),
-    observacoes:document.getElementById("observacoes").value.trim()
-  });
-
-  if(await salvarTudo()){
-    e.target.reset();
-    document.getElementById("dataTroca").value=hoje();
-    document.getElementById("kmTroca").value=carro.km;
-    renderizar();
-  }
-});
-
-function renderHistorico(){
-  const tbody=document.getElementById("historico");
-  tbody.innerHTML="";
-
-  const registros=dados.manutencoes
-    .filter(m=>m.veiculoId===veiculoId)
-    .sort((a,b)=>b.data.localeCompare(a.data));
-
-  document.getElementById("semHistorico").style.display=registros.length?"none":"block";
-
-  registros.forEach(m=>{
-    const item=configDoVeiculo().itens.find(i=>i.id===m.tipoId);
-    const tr=document.createElement("tr");
-    const valores=[
-      item?.nome||"Manutenção",
-      formatarData(m.data),
-      numero(m.km)+" km",
-      dinheiro(m.valor),
-      m.observacoes||"-"
-    ];
-
-    valores.forEach(v=>{
-      const td=document.createElement("td");
-      td.textContent=v;
-      tr.appendChild(td);
-    });
-
-    const td=document.createElement("td");
-    const botao=document.createElement("button");
-    botao.className="danger";
-    botao.textContent="Excluir";
-    botao.onclick=()=>excluirManutencao(m.id);
-    td.appendChild(botao);
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-  });
-}
-
-async function excluirManutencao(id){
-  if(!confirm("Excluir este registro?"))return;
-  dados.manutencoes=dados.manutencoes.filter(m=>m.id!==id);
-  if(await salvarTudo())renderizar();
+  if(await salvarTudo())renderizarTudo();
 }
 
 function exportarBackup(){
@@ -661,20 +937,31 @@ function importarBackup(event){
       if(!Array.isArray(backup.veiculos)||!Array.isArray(backup.manutencoes)||!Array.isArray(backup.configuracoes)){
         throw new Error("Formato inválido");
       }
-
       if(!confirm("A importação substituirá os dados atuais. Continuar?"))return;
+
+      const anterior=dados;
       dados=backup;
-      veiculoId=dados.veiculos[0]?.id||null;
-      if(await salvarTudo())renderizar();
+      veiculoId=dados.veiculos.find(v=>v.principal)?.id||dados.veiculos[0]?.id||null;
+
+      if(await salvarTudo())renderizarTudo();
+      else dados=anterior;
     }catch(e){
       alert("Arquivo de backup inválido.");
+    }finally{
+      event.target.value="";
     }
-    event.target.value="";
   };
   reader.readAsText(file);
 }
 
 document.getElementById("dataTroca").value=hoje();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(err=>console.log("Service Worker:",err));
+  });
+}
+
 carregar();
 </script>
 </body>
